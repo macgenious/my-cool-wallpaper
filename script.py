@@ -84,7 +84,7 @@ def fetch_wallpaper(cfg):
             params=params,
             timeout=30,
         )
-        r.raise_for_status()
+        r.raise_for_status() 
         data = r.json()
     except requests.RequestException as e:
         return None, f"API error: {e}"
