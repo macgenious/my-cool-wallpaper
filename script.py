@@ -192,7 +192,7 @@ def setup_wizard(stdscr, cfg):
     iv = prompt_text(stdscr, "Download interval (seconds)",
                      str(cfg["interval_seconds"]))
     try:
-        cfg["interval_seconds"] = max(10, int(iv))
+        cfg["interval_seconds"] = max(5, int(iv))
     except ValueError:
         cfg["interval_seconds"] = DEFAULT_CONFIG["interval_seconds"]
 
@@ -217,6 +217,10 @@ def setup_wizard(stdscr, cfg):
 
     cfg["search_query"] = prompt_text(stdscr, "Keyword search (optional)", 
     cfg["search_query"])
+
+    stdscr.refresh()
+    stdscr.getch()
+    stdscr.clear()
 
     cfg["api_key"] = prompt_text(
         stdscr, "Wallhaven API key (not mandatory)", cfg["api_key"])
@@ -345,7 +349,7 @@ def main():
                 cfg, ok = load_config()  # parte de los valores actuales como defaults
                 cfg = setup_wizard(stdscr, cfg)
 
-            if choice == "Usar el config existente":
+            elif choice == "Usar el config existente":
                 cfg, ok = load_config()
                 if not ok:
                     stdscr.clear()
