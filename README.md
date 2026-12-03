@@ -1,9 +1,7 @@
 # Wallhaven Wallpaper Generator for KDE Plasma
-
 An interactive terminal application that automatically downloads random wallpapers from [Wallhaven](https://wallhaven.cc) through its  API's /search endpoint with sorting=random to get a random wallpaper matching your filters into a local folder. It is designed to work seamlessly with KDE Plasma's built-in slideshow wallpaper feature, which will automatically pick up new images from the target directory. A background thread handles downloads so the UI remains responsive.
 
 ## Features
-
 - **Interactive Setup Wizard**: On first run, a terminal UI guides you through configuring your preferences.
 - **Automated Downloads**: Fetches a new random wallpaper at a configurable interval.
 - **Real-time Status**: A live dashboard shows the current configuration, download status, and recent activity.
@@ -13,14 +11,12 @@ An interactive terminal application that automatically downloads random wallpape
 - **Persistent Configuration**: Settings are saved to `~/.config/wallhaven-wallpaper/config.json` and loaded on subsequent runs.
 
 ## Prerequisites
-
 - **Python 3.8+**
 - **KDE Plasma** (for the slideshow feature)
 - **`requests` library**: Install with `pip install requests`
 - A **Wallhaven API key** (optional, but recommended for higher rate limits)
 
 ## Installation & Running Locally
-
 1.  **Clone or download the script**:
     Save the provided `script.py` file to a directory of your choice.
 
@@ -55,11 +51,10 @@ An interactive terminal application that automatically downloads random wallpape
     3. Configure the rest of parameter as pleased.
 
 ## Troubleshooting
+    - "API error": Check your internet connection. If you have an API key, ensure it's correct. Wallhaven may rate-limit requests without a key.
+    - No wallpapers matched: Try broadening your filters (e.g., set resolution to "any" or remove keywords).
+    - Downloads not appearing in KDE: Verify the folder path in both the script and Plasma's slideshow settings. Ensure the folder contains image files.
+    - Terminal display issues: The UI uses curses. Resize your terminal window if elements appear cut off.
 
-- "API error": Check your internet connection. If you have an API key, ensure it's correct. Wallhaven may rate-limit requests without a key.
-
-- No wallpapers matched: Try broadening your filters (e.g., set resolution to "any" or remove keywords).
-
-- Downloads not appearing in KDE: Verify the folder path in both the script and Plasma's slideshow settings. Ensure the folder contains image files.
-
-- Terminal display issues: The UI uses curses. Resize your terminal window if elements appear cut off.
+## License
+    This project is provided as-is for personal use. Wallhaven content is subject to their terms of service.

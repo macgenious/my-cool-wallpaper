@@ -14,7 +14,7 @@ import requests
 from pathlib import Path
 
 # Config
-CONFIG_DIR = Path.home() / ".config" / "wallhaven-wallpaper"
+CONFIG_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = CONFIG_DIR / "config.json"
 
 DEFAULT_CONFIG = {
@@ -49,10 +49,10 @@ def load_config():
             with open(CONFIG_FILE, "r") as f:
                 cfg = json.load(f)
             # Merge with defaults so new keys are handled
-            return {**DEFAULT_CONFIG, **cfg}
+            return {**DEFAULT_CONFIG, **cfg}, True
         except (json.JSONDecodeError, OSError):
-            pass
-    return dict(DEFAULT_CONFIG)
+            return dict(DEFAULT_CONFIG), False
+    return dict(DEFAULT_CONFIG), True
 
 
 def save_config(cfg):
@@ -218,7 +218,7 @@ def setup_wizard(stdscr, cfg):
     cfg["search_query"])
 
     cfg["api_key"] = prompt_text(
-        stdscr, "Wallhaven API key (leave blank if none)", cfg["api_key"])
+        stdscr, "Wallhaven API key (not mandatory)", cfg["api_key"])
 
     save_config(cfg)
     return cfg
@@ -317,7 +317,7 @@ def run_app(stdscr, cfg):
 
 
 def main():
-    cfg = load_config()
+    cfg, ok = load_config()
 
     # First-run setup
     first_run = not CONFIG_FILE.exists()
@@ -325,7 +325,38 @@ def main():
     def _main(stdscr):
         nonlocal cfg
         curses.curs_set(0)
-        if first_run:
+        if CONFIG_FILE.exists():
+            # Preguntar qué hacer con el config existente
+            # Formateamos el título en una sola línea
+            menu_title = f"Config encontrado en: {CONFIG_FILE} | ¿Qué quieres hacer?"
+            choice = prompt_choice(
+                stdscr,
+                menu_title,
+                [
+                    "Usar el config existente",
+                    "Reescribirlo (abrir wizard)",
+                    "Salir",
+                ],
+                default_idx=0,
+            )
+
+            if choice == "Reescribirlo (abrir wizard)":
+                cfg, ok = load_config()  # parte de los valores actuales como defaults
+                cfg = setup_wizard(stdscr, cfg)
+
+            if choice == "Usar el config existente":
+                cfg, ok = load_config()
+                if not ok:
+                    stdscr.clear()
+                    safe_addstr(stdscr, 0, 0, "El config está corrupto. Abriendo wizard...")
+                    stdscr.refresh()
+                    time.sleep(1.5)
+                    cfg = setup_wizard(stdscr, cfg)
+            else:  # Salir
+                return
+        else:
+            # No existe → crear con el wizard (se guardará junto al script)
+            cfg = dict(DEFAULT_CONFIG)
             cfg = setup_wizard(stdscr, cfg)
         run_app(stdscr, cfg)
 
