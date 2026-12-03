@@ -18,13 +18,13 @@ CONFIG_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = CONFIG_DIR / "config.json"
 
 DEFAULT_CONFIG = {
-    "wallpaper_dir": str(Path.home() / "Pictures" / "wallpaper_test"),
+    "wallpaper_dir": str(CONFIG_DIR / "wallpapers"),
     "category": "general",     # general | anime | people | any
     "purity": "sfw",           # sfw | sketchy | any
     "min_resolution": "1920x1080",
     "interval_seconds": 60,
-    "api_key": "",
-    "search_query": "",          # Empty means no keyword filter
+    "api_key": "",              # It is not mandatory, but you can get one at https://wallhaven.cc/settings/account
+    "search_query": "",         # Empty means no keyword filter
 }
 
 CATEGORY_MAP = {
@@ -163,6 +163,7 @@ def safe_addstr(win, y, x, text, attr=0):
 
 
 def setup_wizard(stdscr, cfg):
+    TITLE = "=== Keyword / Tag Inspiration ==="
     """Ask the user for all preferences. Returns updated cfg dict."""
     stdscr.clear()
     stdscr.addstr(0, 0, "=== Wallpaper Setup Wizard ===")
