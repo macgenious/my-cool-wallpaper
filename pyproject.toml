@@ -1,0 +1,8 @@
+[project]
+name = "wallhaven-plasma"
+version = "0.1.0"
+requires-python = ">=3.8"
+dependencies = ["requests"]
+
+[project.scripts]
+wallhaven-plasma = "wallhaven_plasma.script:main"

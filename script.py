@@ -14,7 +14,7 @@ import requests
 from pathlib import Path
 
 # Config
-CONFIG_DIR = Path(__file__).resolve().parent
+CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "wallhaven-wallpaper"
 CONFIG_FILE = CONFIG_DIR / "config.json"
 
 DEFAULT_CONFIG = {
