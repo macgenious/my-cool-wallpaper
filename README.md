@@ -17,19 +17,10 @@ An interactive terminal application that automatically downloads random wallpape
 - A **Wallhaven API key** (optional, but recommended for higher rate limits)
 
 ## Installation & Running Locally
-1.  **Clone or download the script**:
-    Save the provided `script.py` file to a directory of your choice.
+1.  **Download the pip package**:
 
-2.  **Install the dependency**:
-    Open a terminal and run:
-    ```bash
-    pip install requests
-
-3.  **Make the script executable (optional)**:
-    chmod +x script.py
-
-4.  **Run the application**:
-    python3 script.py
+pip install wallhaven-plasma
+wallhaven-plasma
 
     Useful keys:
     - s: Trigger an immediate download 
@@ -37,7 +28,7 @@ An interactive terminal application that automatically downloads random wallpape
     - q: Quit the application
 
 
-5.  **Select the parameters**:
+2.  **Select the parameters**:
     - Directory path
     - Wallpaper category and purity
     - Resolution
@@ -45,7 +36,7 @@ An interactive terminal application that automatically downloads random wallpape
     - Keyboard filter
     - Wallhaven API
 
-6. **KDE Plasma wallpaper config**:
+3. **KDE Plasma wallpaper config**:
     1. Right-click your desktop and select "Configure Desktop and Wallpaper".
     2. Click "Add Folder..." and select the same folder you configured in the script.
     3. Configure the rest of parameter as pleased.

@@ -1,8 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "wallhaven-plasma"
-version = "0.1.0"
+version = "0.1.1"
+description = "Interactive terminal wallpaper generator for KDE Plasma, powered by Wallhaven."
+readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.8"
-dependencies = ["requests"]
+license = "MIT"
+authors = [{ name = "alejandroouu" }]
+dependencies = ["requests>=2.28"]
+keywords = ["wallpaper", "wallhaven", "kde", "plasma", "curses", "terminal"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console :: Curses",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Desktop Environment",
+    "Topic :: Utilities",
+    "Intended Audience :: End Users/Desktop",
+]
+
+[project.urls]
+Homepage = "https://github.com/alejandroouu/Crescent_fondos_de_pantalla"
+Issues   = "https://github.com/alejandroouu/Crescent_fondos_de_pantalla/issues"
+Source   = "https://github.com/alejandroouu/Crescent_fondos_de_pantalla"
 
 [project.scripts]
 wallhaven-plasma = "wallhaven_plasma.script:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
