@@ -19,8 +19,8 @@ An interactive terminal application that automatically downloads random wallpape
 ## Installation & Running Locally
 1.  **Download the pip package**:
 
-pip install wallhaven-plasma
-wallhaven-plasma
+    - pip install wallhaven-plasma
+    - wallhaven-plasma
 
     Useful keys:
     - s: Trigger an immediate download 
